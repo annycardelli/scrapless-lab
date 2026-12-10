@@ -482,11 +482,6 @@ TEXTOS = {
         "admin_tempo": "Total usage time",
         "admin_dl_csv": "Download usage_metrics.csv",
         "admin_dl_zip": "Download Reports + Files (.ZIP)",
-        "ad_header": "SPONSORED",
-        "ad_slot_1_title": "Ad Space 1",
-        "ad_slot_1_desc": "Vertical banner slot (300 × 250 / 300 × 600 px)",
-        "ad_slot_2_title": "Ad Space 2",
-        "ad_slot_2_desc": "Partner / Sustainable materials banner",
         "footer": "ScrapLess Lab — Built to minimize sheet waste and maximize reusable offcuts in digital fabrication labs.",
     },
     "PT": {
@@ -622,11 +617,6 @@ TEXTOS = {
         "admin_tempo": "Tempo total de uso",
         "admin_dl_csv": "Baixar usage_metrics.csv",
         "admin_dl_zip": "Baixar Relatos + Arquivos (.ZIP)",
-        "ad_header": "PUBLICIDADE",
-        "ad_slot_1_title": "Espaço para Anúncio 1",
-        "ad_slot_1_desc": "Banner vertical (300 × 250 / 300 × 600 px)",
-        "ad_slot_2_title": "Espaço para Anúncio 2",
-        "ad_slot_2_desc": "Espaço para parceiros / materiais sustentáveis",
         "footer": "ScrapLess Lab — Criado para reduzir o desperdício de chapas e ampliar o reuso de sobras em laboratórios de fabricação digital.",
     },
 }
@@ -3114,29 +3104,6 @@ st.markdown(
             margin-top: 1.3rem;
             margin-bottom: 1.2rem;
         }
-
-        .ad-rail-label {
-            font-size: 0.68rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #3D5746 !important;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 6px;
-        }
-        .ad-slot-card {
-            border: 1.5px dashed #8EB89A;
-            background-color: #E9F3EB;
-            border-radius: 10px;
-            padding: 16px 12px;
-            text-align: center;
-            color: #263D2F !important;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 14px;
-        }
     </style>
     """,
     unsafe_allow_html=True,
@@ -3271,7 +3238,7 @@ if st.session_state["show_cover"]:
 
 
 # ==============================================================================
-# ROTA 2: ÁREA DE TRABALHO DO PROGRAMA + BARRA VERTICAL DE ANÚNCIOS
+# ROTA 2: ÁREA DE TRABALHO DO PROGRAMA (TELA CHEIA)
 # ==============================================================================
 
 else:
@@ -3419,7 +3386,7 @@ else:
                     key="btn_admin_dl_zip",
                 )
 
-    col_workspace, col_ad_rail = st.columns([4.6, 1.0], gap="large")
+    col_workspace = st.container()
 
     with col_workspace:
         col_title, col_back, col_lang = st.columns([4.8, 0.85, 0.95])
@@ -3812,27 +3779,3 @@ else:
 
         st.divider()
         st.caption(t["footer"])
-
-    # Barra vertical direita reservada para futuros anúncios
-    with col_ad_rail:
-        st.markdown(f'<div class="ad-rail-label">{t["ad_header"]}</div>', unsafe_allow_html=True)
-
-        st.markdown(
-            f"""
-            <div class="ad-slot-card" style="min-height: 290px;">
-                <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">{t["ad_slot_1_title"]}</div>
-                <div style="font-size: 0.74rem; line-height: 1.35;">{t["ad_slot_1_desc"]}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        st.markdown(
-            f"""
-            <div class="ad-slot-card" style="min-height: 290px;">
-                <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">{t["ad_slot_2_title"]}</div>
-                <div style="font-size: 0.74rem; line-height: 1.35;">{t["ad_slot_2_desc"]}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
