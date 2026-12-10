@@ -1,0 +1,9 @@
+streamlit
+trimesh[easy]
+shapely
+ezdxf
+numpy
+matplotlib
+scipy
+rtree
+networkx
